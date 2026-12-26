@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools==75.8.0", "wheel==0.45.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dock-remote-parser"
+version = "0.1.0"
+description = "Local, resource-bounded PDF parser runtime scaffold for Dock Remote Parser"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = ["PyMuPDF==1.26.7"]
+
+[project.scripts]
+dock-remote-parser = "dock_remote_parser.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

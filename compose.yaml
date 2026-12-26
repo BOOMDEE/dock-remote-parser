@@ -1,0 +1,33 @@
+services:
+  parser:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: dock-remote-parser:local
+    user: "${PARSER_UID:-10001}:${PARSER_GID:-10001}"
+    init: true
+    read_only: true
+    network_mode: none
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 64
+    cpus: 2.0
+    mem_limit: 4g
+    ulimits:
+      nofile:
+        soft: 256
+        hard: 256
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=512m,uid=${PARSER_UID:-10001},gid=${PARSER_GID:-10001}
+    volumes:
+      - ./data/inbox:/data/inbox:ro
+      - ./data/outbox:/data/outbox:rw
+    environment:
+      DOCK_PARSER_DATA_DIR: /data
+      DOCK_PARSER_MAX_INPUT_BYTES: ${DOCK_PARSER_MAX_INPUT_BYTES:-1073741824}
+      DOCK_PARSER_MAX_PAGES: ${DOCK_PARSER_MAX_PAGES:-10000}
+      DOCK_PARSER_MAX_TEXT_BYTES: ${DOCK_PARSER_MAX_TEXT_BYTES:-1048576}
+      DOCK_PARSER_MAX_SECONDS: ${DOCK_PARSER_MAX_SECONDS:-600}
+    restart: "no"
