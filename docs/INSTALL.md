@@ -1,6 +1,6 @@
 # 本地安装与验证
 
-此仓库当前是 local-only PDF smoke-test runtime，不是已连通 Dock 的节点代理。它不包含账户配对、Job queue、R2、HTTP API、回调或任何入站 listener。请只使用你有权处理的非敏感测试文件。
+此仓库当前是 local-only PDF smoke-test runtime，不是已连通 Dock 的节点代理。它不包含账户配对、Job queue、R2、HTTP API、回调或任何入站 listener。当前规范的自托管本地 HTTP MCP 服务在 [`BOOMDEE/dock-parser-server`](https://github.com/BOOMDEE/dock-parser-server)，两者网络与运行边界不同。请只使用你有权处理的非敏感测试文件。
 
 ## 环境准备
 
